@@ -46,7 +46,7 @@ for r in records:
  r['date'], r['display_date'] = date_info(metadata.get('date', ''))
  r['_body_source'] = body_source
  if r['status'] == 'Publicerat' and not r['description']:
-  print(f"Note: {r['source']} has no description; its preview sentence will be omitted.")
+  print(f"Note: {r['source']} has no description; its related-article preview will be omitted.")
 mapping={r['title']:r['slug']+'.html' for r in records}
 for r in records:
  text=r.pop('_body_source')
@@ -87,8 +87,7 @@ def meta(r):return f'<span>{e(r["display_date"])}</span><span>{r["minutes"]} min
 def card(r,style=''):
  return f'''<article class="story-card {style}"><a class="art-link" href="{e(r['url'])}" tabindex="-1" aria-hidden="true"><img src="assets/{r['art']}.svg?v={ASSET_VERSIONS['assets/'+r['art']+'.svg']}" alt="" loading="lazy" width="900" height="640"></a><div class="eyebrow">{e(r['topic'])}</div><h3><a href="{e(r['url'])}">{e(r['title'])}</a></h3><p>{e(r['description'])}</p><div class="story-meta">{meta(r)}</div></article>'''
 def illustrated_story(r, index):
- description = r['description']
- return f'''<article class="illustrated-story art-{r['art']}" aria-labelledby="story-{index}" data-topic="{e(r['topic'])}"><a class="poster-art" href="{e(r['url'])}" tabindex="-1" aria-hidden="true"><img src="assets/{r['art']}.svg?v={ASSET_VERSIONS['assets/'+r['art']+'.svg']}" alt="" width="900" height="640" {('fetchpriority="high"' if index == 0 else 'loading="lazy"')}></a><div class="poster-copy"><div class="eyebrow">{('Senaste texten / ' if index == 0 else '')}{e(r['topic'])}</div><h2 id="story-{index}"><a href="{e(r['url'])}">{e(r['title'])}</a></h2>{('<p>'+e(description)+'</p>') if description else ''}<div class="poster-bottom"><div class="story-meta">{meta(r)}</div><a class="poster-read" href="{e(r['url'])}" aria-label="Läs {e(r['title'])}">Läs texten ↗</a></div></div></article>'''
+ return f'''<article class="illustrated-story art-{r['art']}" aria-labelledby="story-{index}" data-topic="{e(r['topic'])}"><a class="poster-art" href="{e(r['url'])}" tabindex="-1" aria-hidden="true"><img src="assets/{r['art']}.svg?v={ASSET_VERSIONS['assets/'+r['art']+'.svg']}" alt="" width="900" height="640" {('fetchpriority="high"' if index == 0 else 'loading="lazy"')}></a><div class="poster-copy"><div class="eyebrow">{('Senaste texten / ' if index == 0 else '')}{e(r['topic'])}</div><h2 id="story-{index}"><a href="{e(r['url'])}">{e(r['title'])}</a></h2><div class="poster-bottom"><div class="story-meta">{meta(r)}</div><a class="poster-read" href="{e(r['url'])}" aria-label="Läs {e(r['title'])}">Läs texten ↗</a></div></div></article>'''
 home=f'''<main id="main" class="home"><div class="masthead"><h1>Codex <span class="wordmark-errata">Errata</span><span class="masthead-star" aria-hidden="true">✳</span></h1><div class="masthead-caption"><span>FILOSOFI · SAMHÄLLE · KUNSKAP</span><span>ESSÄER &amp; ANTECKNINGAR</span></div></div><div class="topic-selection" hidden><span id="selected-topic" role="status"></span><a href="index.html">Visa alla texter ↗</a></div><section class="illustrated-feed" aria-label="Alla publicerade texter">{''.join(illustrated_story(r,i) for i,r in enumerate(published))}</section></main>'''
 write('index.html',document('Hem',home,home=True))
 for r in all_records:

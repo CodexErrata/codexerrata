@@ -47,7 +47,7 @@ Add the following comment directives at the very beginning of a Markdown file:
 The article starts here.
 ```
 
-`description` is the short sentence shown under the title on the homepage and in related-article previews. It also supplies the article's HTML description metadata. It never appears in the article body. Use plain text, not Markdown formatting or HTML; quotes, ampersands, and Swedish characters are supported. Keep it to one short sentence. A longer directive can span lines; whitespace is collapsed into a single line.
+`description` is the short sentence shown in related-article previews only. Homepage cards omit preview sentences. It also supplies the article's HTML description metadata. It never appears in the article body. Use plain text, not Markdown formatting or HTML; quotes, ampersands, and Swedish characters are supported. Keep it to one short sentence. A longer directive can span lines; whitespace is collapsed into a single line.
 
 Fields are case-insensitive and can appear in any order within the opening metadata block. If a published article has no description (or an empty description), its preview sentence is omitted and the build prints a note; it does not substitute the article's first paragraph. Editing `title` updates the displayed title while the catalog slug keeps its URL stable. Run `python3 build.py` after editing.
 
